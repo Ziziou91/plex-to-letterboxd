@@ -1,5 +1,7 @@
 """http requests to a Plex server and returns the response."""
 
+import sys
+
 import requests
 
 
@@ -21,10 +23,16 @@ def _get_plex_response(url: str, token: str) -> requests.Response:
         r = requests.get(url, headers={"X-Plex-Token": token.strip()}, timeout=10)
         r.raise_for_status()
     except requests.exceptions.Timeout as err:
-        print("\n ERROR - connection timed out.\n")
+        print("\n ERROR - connection timed out.\n", file=sys.stderr)
+        raise SystemExit(err) from err
+    except requests.exceptions.ConnectionError as err:
+        print(
+            "\n ERROR - could not connect. Check PLEX_URL is correct.\n",
+            file=sys.stderr,
+        )
         raise SystemExit(err) from err
     except requests.exceptions.HTTPError as err:
-        print(f"\n ERROR - please check token '{token}' is correct.\n")
+        print(f"\n ERROR - please check token '{token}' is correct.\n", file=sys.stderr)
         raise SystemExit(err) from err
 
     return r
