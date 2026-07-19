@@ -16,3 +16,7 @@ known-first-party = ["plex_client", "plex_formatter"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["F811"]  # allow redefined names in tests (fixtures)
+
+[tool.pytest.ini_options]
+testpaths = ["services/app/tests"]
+pythonpath = ["services/app"]

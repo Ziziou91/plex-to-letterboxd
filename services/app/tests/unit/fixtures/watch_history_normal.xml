@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaContainer size="3">
+    <Video historyKey="/status/sessions/history/4" key="/library/metadata/6104" ratingKey="6104" librarySectionID="2" title="The Help" type="movie" thumb="/library/metadata/6104/thumb/1782265591" originallyAvailableAt="2011-08-10" viewedAt="1696194294" accountID="1" deviceID="6" />
+    <Video historyKey="/status/sessions/history/15" key="/library/metadata/6911" ratingKey="6911" librarySectionID="2" title="The Super Mario Bros. Movie" type="movie" thumb="/library/metadata/6911/thumb/1782614917" originallyAvailableAt="2023-04-05" viewedAt="1696538377" accountID="1" deviceID="6" />
+    <Video historyKey="/status/sessions/history/113" key="/library/metadata/12012" ratingKey="12012" librarySectionID="2" title="Dungeons &amp; Dragons: Honour Among Thieves" type="movie" thumb="/library/metadata/12012/thumb/1784425561" originallyAvailableAt="2023-03-24" viewedAt="1702242490" accountID="1" deviceID="6" />
+</MediaContainer>
