@@ -86,28 +86,3 @@ pytest services/ -v
 | `plex_formatter.py` | `tests/unit/test_plex_formatter.py` | `format_watch_history`, `_extract_year` — normal, empty, and edge case XML responses |
 
 ---
-
-## Project Structure
-
-```
-plex-to-letterboxd/
-├── .pre-commit-config.yaml   # lint, format, secret scanning on commit
-├── .gitignore
-├── pyproject.toml            # ruff lint/format config
-├── requirements-dev.txt      # dev dependencies (ruff, pytest, pre-commit)
-├── scripts/
-│   ├── setup.ps1             # Windows setup
-│   └── setup.sh              # macOS/Linux setup
-├── docs/
-│   └── technical-decisions.md
-└── services/
-    └── app/
-        ├── main.py           # entrypoint — config loading, wires modules together
-        ├── plex_client.py    # Plex API HTTP calls
-        ├── plex_formatter.py # transforms API response → formatted output
-        ├── requirements.txt  # app runtime dependencies (goes in Docker image)
-        └── tests/
-            └── unit/
-                ├── fixtures/ # static XML fixtures for unit tests
-                └── test_plex_formatter.py
-```
