@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MediaContainer size="3">
-    <!-- Missing originallyAvailableAt — year should be N/A -->
-    <Video historyKey="/status/sessions/history/1" key="/library/metadata/1" ratingKey="1" librarySectionID="2" title="Unknown Release Year" type="movie" thumb="/library/metadata/1/thumb/1" viewedAt="1696194294" accountID="1" deviceID="6" />
-    <!-- Missing viewedAt — watched date should be Unknown -->
-    <Video historyKey="/status/sessions/history/2" key="/library/metadata/2" ratingKey="2" librarySectionID="2" title="No Watch Date" type="movie" thumb="/library/metadata/2/thumb/1" originallyAvailableAt="2020-06-15" accountID="1" deviceID="6" />
-    <!-- Special characters in title -->
-    <Video historyKey="/status/sessions/history/3" key="/library/metadata/3" ratingKey="3" librarySectionID="2" title="Dungeons &amp; Dragons: Honour Among Thieves" type="movie" thumb="/library/metadata/3/thumb/1" originallyAvailableAt="2023-03-24" viewedAt="1702242490" accountID="1" deviceID="6" />
+    <!-- Missing originallyAvailableAt — year should be empty string -->
+    <Video ratingKey="1" key="/library/metadata/1" title="Unknown Release Year" type="movie" lastViewedAt="1696194294">
+        <Guid id="imdb://tt0000001" />
+    </Video>
+    <!-- Missing lastViewedAt — watched date should be empty string -->
+    <Video ratingKey="2" key="/library/metadata/2" title="No Watch Date" type="movie" originallyAvailableAt="2020-06-15">
+        <Guid id="imdb://tt0000002" />
+    </Video>
+    <!-- No Guid elements — imdbID should be empty string -->
+    <Video ratingKey="3" key="/library/metadata/3" title="No IMDB ID" type="movie" originallyAvailableAt="2021-01-01" lastViewedAt="1702242490">
+    </Video>
 </MediaContainer>

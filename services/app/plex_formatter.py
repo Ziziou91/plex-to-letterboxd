@@ -1,9 +1,7 @@
-"""Format Plex watch history into a readable string."""
+"""Format Plex watched movies into structured data."""
 
 import xml.etree.ElementTree as ET
 from datetime import datetime
-
-from requests import Response
 
 
 def _extract_year(originally_available_at: str) -> str:
@@ -13,39 +11,57 @@ def _extract_year(originally_available_at: str) -> str:
         originally_available_at: Date string in YYYY-MM-DD format from Plex API
 
     Returns:
-        4-digit year string, or "N/A" if not available
+        4-digit year string, or empty string if not available
     """
     if originally_available_at:
         return originally_available_at.split("-")[0]
-    return "N/A"
+    return ""
 
 
-def format_watch_history(response: Response) -> str:
-    """Parse a Plex watch history response and format it as a readable string.
+def _extract_imdb_id(item: ET.Element) -> str:
+    """Extract the IMDb ID from the Guid child elements of a Video element.
 
     Args:
-        response: Response object from the Plex history API
+        item: A <Video> XML element containing <Guid> child elements
 
     Returns:
-        Formatted string of watched movies, one per line
+        IMDb ID string (e.g. "tt1454029"), or empty string if not found
     """
-    root = ET.fromstring(response.text)
+    for guid in item.findall("Guid"):
+        guid_id = guid.get("id", "")
+        if guid_id.startswith("imdb://"):
+            return guid_id.removeprefix("imdb://")
+    return ""
+
+
+def format_watched_movies(xml_text: str) -> list[dict]:
+    """Parse a Plex watched movies XML response into a list of movie records.
+
+    Args:
+        xml_text: Raw XML string from the Plex library search API
+
+    Returns:
+        List of dicts with keys: title, year, imdb_id, rating, watched_date
+    """
+    root = ET.fromstring(xml_text)
     items = root.findall("Video")
 
-    if not items:
-        return "No watch history found."
-
-    lines = [f"{'Title':<40} {'Year':<6} {'Watched'}"]
-    lines.append("-" * 70)
-
+    movies = []
     for item in items:
-        title = item.get("title", "Unknown")
-        year = _extract_year(item.get("originallyAvailableAt", ""))
-        viewed_at = item.get("viewedAt", "")
-        if viewed_at:
-            watched = datetime.fromtimestamp(int(viewed_at)).strftime("%Y-%m-%d %H:%M")
+        last_viewed_at = item.get("lastViewedAt", "")
+        if last_viewed_at:
+            viewed_at_dt = datetime.fromtimestamp(int(last_viewed_at))
+            watched_date = viewed_at_dt.strftime("%Y-%m-%d")
         else:
-            watched = "Unknown"
-        lines.append(f"{title:<40} {year:<6} {watched}")
+            watched_date = ""
+        movies.append(
+            {
+                "title": item.get("title", ""),
+                "year": _extract_year(item.get("originallyAvailableAt", "")),
+                "imdb_id": _extract_imdb_id(item),
+                "rating": item.get("userRating", ""),
+                "watched_date": watched_date,
+            }
+        )
 
-    return "\n".join(lines)
+    return movies

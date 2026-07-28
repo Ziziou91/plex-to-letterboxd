@@ -38,22 +38,21 @@ def _get_plex_response(url: str, token: str) -> requests.Response:
     return r
 
 
-def get_watch_history(
-    base_url: str, token: str, account_id: str, library_section_id: str
+def get_watched_movies(
+    base_url: str, token: str, library_section_id: str
 ) -> requests.Response:
-    """Return list of media watched by a given user in a library.
+    """Return all watched movies in a library section, including GUIDs.
 
     Args:
         base_url: The base URL of the Plex server (e.g. http://192.168.1.1:32400)
         token: The Plex authentication token
-        account_id: The account ID to get history for
-        library_section_id: The library section ID to get history from
+        library_section_id: The library section ID to get watched movies from
 
     Returns:
-        Response object containing watch history data
+        Response object containing watched movies with GUID metadata
     """
     url = (
-        f"{base_url.rstrip('/')}/status/sessions/history/all"
-        f"?accountId={account_id}&librarySectionID={library_section_id}"
+        f"{base_url.rstrip('/')}/library/sections/{library_section_id}/all"
+        f"?type=1&unwatched=0&sort=lastViewedAt&includeGuids=1"
     )
     return _get_plex_response(url, token)

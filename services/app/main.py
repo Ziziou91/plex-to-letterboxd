@@ -6,12 +6,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from plex_client import get_watch_history
-from plex_formatter import format_watch_history
+from plex_client import get_watched_movies
+from plex_formatter import format_watched_movies
 
 # Ensure UTF-8 output on Windows terminals
 if sys.stdout.encoding != "utf-8":
-    sys.stdout = open(sys.stdout.fileno(), mode="w", encoding="utf-8", buffering=1)  # noqa: WPS515
+    sys.stdout = open(sys.stdout.fileno(), mode="w", encoding="utf-8", buffering=1)
 
 _DOTENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
@@ -22,19 +22,23 @@ def app():
 
     url = os.environ.get("PLEX_URL")
     token = os.environ.get("PLEX_TOKEN")
-    account_id = os.environ.get("PLEX_ACCOUNT_ID")
     library_section_id = os.environ.get("PLEX_LIBRARY_SECTION_ID")
 
-    if not all([url, token, account_id, library_section_id]):
+    if not all([url, token, library_section_id]):
         raise SystemExit(
-            "ERROR: PLEX_URL, PLEX_TOKEN, PLEX_ACCOUNT_ID and PLEX_LIBRARY_SECTION_ID "
+            "ERROR: PLEX_URL, PLEX_TOKEN and PLEX_LIBRARY_SECTION_ID "
             "must be set in .env file."
         )
 
-    assert url and token and account_id and library_section_id
+    assert url and token and library_section_id
 
-    response = get_watch_history(url, token, account_id, library_section_id)
-    print(format_watch_history(response))
+    response = get_watched_movies(url, token, library_section_id)
+
+    response_xml_path = Path(__file__).resolve().parents[2] / "response.xml"
+    response_xml_path.write_text(response.text, encoding="utf-8")
+    print(f"Response written to {response_xml_path}")
+
+    print(format_watched_movies(response.text))
 
 
 if __name__ == "__main__":
